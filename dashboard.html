@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Dashboard</title>
+  <style>
+    :root{--navy:#2c2b73;--teal:#22c1a5;--bg:#f7f8fb;--muted:#6b7280}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,Arial;background:var(--bg);color:#0b1220}
+    .wrap{max-width:440px;margin:12px auto}
+    .hero{height:120px;background:linear-gradient(180deg,#2b2a6b,#2f2f86);display:flex;align-items:center;justify-content:center;color:#fff;border-radius:12px 12px 0 0}
+    .hero h1{margin:0;font-size:20px;text-transform:uppercase;letter-spacing:1px}
+    .balance-card{background:var(--navy);color:#fff;padding:20px;border-radius:0 0 12px 12px}
+    .balance-card h2{margin:0;font-size:14px;letter-spacing:0.8px;color:rgba(255,255,255,0.9)}
+    .amount{margin-top:12px;font-size:24px;font-weight:800}
+    .btn-wrap{display:flex;justify-content:center;padding:18px 0}
+    .withdraw{background:var(--teal);color:#063; border:none;padding:12px 30px;border-radius:28px;font-weight:800;cursor:pointer;box-shadow:0 8px 24px rgba(34,193,165,0.18);transition:transform .12s,box-shadow .12s}
+    .withdraw:active{transform:translateY(1px);box-shadow:0 6px 18px rgba(34,193,165,0.12)}
+    .powered{padding:26px 16px;text-align:center;color:var(--muted);font-size:13px}
+    .powered img{vertical-align:middle;height:26px;margin-left:8px}
+    @media (max-width:480px){.hero{height:120px}.amount{font-size:20px}}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="hero" role="img" aria-label="header image">
+      <h1 id="bankTitle">CHASE BANK</h1>
+    </section>
+
+    <section class="balance-card" aria-labelledby="balanceLabel">
+      <h2 id="balanceLabel">BALANCE</h2>
+      <div class="amount" id="amount">$0.00</div>
+      <div class="btn-wrap">
+        <button class="withdraw" id="withdrawBtn">WITHDRAW</button>
+      </div>
+    </section>
+
+  <div class="powered">POWERED BY <img src="assets/img/2147959.webp" alt="Powered by logo"></div>
+  </main>
+
+  <script>
+    // Read query params
+    var params = new URLSearchParams(window.location.search);
+    var name = params.get('name') || '';
+    var balance = params.get('balance') || '$0.00';
+    // Basic formatting — if balance doesn't start with $, add it
+    var display = balance;
+    if(!/^\$/.test(display)) display = '$' + display;
+    document.getElementById('amount').textContent = display;
+    if(name){ document.getElementById('bankTitle').textContent = name.toUpperCase(); }
+
+    // ensure any local logo image loads if present
+    document.querySelectorAll('img[data-local]').forEach(function(img){
+      var local = img.getAttribute('data-local');
+      if(local){
+        // attempt to use local path; browser will fallback if file missing
+        var test = new Image();
+        test.onload = function(){ img.src = local; };
+        test.onerror = function(){ /* leave default */ };
+        test.src = local;
+      }
+    });
+
+    document.getElementById('withdrawBtn').addEventListener('click', function(){
+      var qs = window.location.search;
+      window.location.href = 'payment.html' + qs;
+    });
+  </script>
+</body>
+</html>

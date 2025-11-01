@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Withdraw - Final</title>
+  <style>
+    body{margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,Arial;background:#f6f8fb;color:#071226}
+    .wrap{max-width:440px;margin:10px auto}
+    .section{padding:28px 18px;text-align:center}
+    .error{background:linear-gradient(180deg,#cfe0e8,#bcd6df);color:#08202b;border-radius:10px}
+    .error h2{margin:0 0 10px;font-size:22px}
+    .error p{max-width:360px;margin:0 auto 18px;color:#08313a;line-height:1.35}
+  .gift{background:linear-gradient(180deg,#e9f7ff,#d7ecff);padding:36px 18px;border-radius:10px;margin-top:12px}
+    .gift .badge{width:200px;height:200px;border-radius:50%;background:#fff;margin:0 auto 12px;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(8,18,30,0.06)}
+    .gift .badge img{max-width:78%;height:auto}
+    .amount{margin-top:8px;font-weight:800;text-decoration:underline;font-size:18px}
+    .cta{display:inline-block;margin-top:20px;padding:12px 26px;border-radius:28px;border:2px solid #222;background:#fff;box-shadow:0 8px 20px rgba(2,6,23,0.06);transition:transform .12s}
+    .cta:active{transform:translateY(1px)}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="section error">
+      <h2>WITHDRAW<br>ERROR!!!</h2>
+  <p>TO PROCEED YOUR WITHDRAW SESSION<br>KINDLY GET A GIFT CARD WORTH OF $1,000<br>TO ABLE TO WITHDRAW SUCCESSFULLY<br>THEN GIVE IT TO EVAN TO UNLOCK THE<br>PAYMENT AUTHORISATION.</p>
+    </section>
+
+    <section class="section gift">
+      <div class="badge">
+        <img src="assets/img/amazon-com-inc-gift-cards-are-displayed-for-sale-inside-a-gamestop-corp-store-in-louisville.webp" alt="Gift card">
+      </div>
+      <div class="amount">$1,000</div>
+      <a class="cta" id="finalCta" href="#">CLICK HERE</a>
+    </section>
+  </main>
+
+  <script>
+    // keep params available if needed
+    var params = new URLSearchParams(window.location.search);
+    // Example: attach payment param to CTA for tracking
+    document.getElementById('finalCta').addEventListener('click', function(e){
+      e.preventDefault();
+      alert('Follow the instructions to provide the gift card. (Demo)');
+    });
+  </script>
+</body>
+</html>

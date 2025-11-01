@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+   <head>
+      <meta charset="utf-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1" />
+      <title>Welcome — Sign Up</title>
+         <style>
+            :root{
+               --bg:#f7f8fb;--card:#fff;--accent:#1f2d3d;--muted:#6b7280;--brand:#27334a;--primary:#0b1220;--cta:#11b981
+            }
+            *{box-sizing:border-box}
+            body{margin:0;background:var(--bg);font-family:Inter,system-ui,Segoe UI,Roboto,Arial;color:var(--accent);-webkit-font-smoothing:antialiased}
+         .container{max-width:440px;margin:28px auto;padding:18px}
+         .hero-top{height:160px;border-radius:14px;background-image:url('assets/img/a6987e212ecf7ab75ed8bae0fcfebac6.jpg');background-size:cover;background-position:center;display:flex;align-items:center;justify-content:center;margin-bottom:12px;box-shadow:0 8px 30px rgba(16,24,40,0.06)}
+         .hero-top .hero-text{background:rgba(255,255,255,0.75);padding:8px 12px;border-radius:8px;font-weight:800;color:var(--brand)}
+         .card{background:var(--card);border-radius:14px;box-shadow:0 8px 30px rgba(16,24,40,0.08);padding:20px;border:1px solid rgba(15,23,42,0.03)}
+         header{display:flex;flex-direction:column;gap:6px;margin-bottom:10px}
+            .brand{font-weight:800;color:var(--brand);font-size:18px}
+            .intro{color:var(--muted);font-size:13px}
+            form{display:flex;flex-direction:column;gap:12px}
+            .field{display:flex;flex-direction:column}
+            label{font-size:12px;color:var(--muted);margin-bottom:6px}
+            input[type=email],input[type=password]{font-size:16px;padding:12px 14px;border:1px solid #e5e7eb;border-radius:8px;background:#fbfdff;transition:box-shadow .12s,border-color .12s}
+            input:focus{box-shadow:0 6px 18px rgba(14,30,37,0.06);border-color:#c7d2fe}
+            .cta-wrap{display:flex;justify-content:center;margin-top:8px}
+            .cta{width:100%;max-width:340px;background:linear-gradient(180deg,#f3faf5,#e6f7ee);color:var(--brand);border:2px solid rgba(6,10,15,0.08);border-radius:12px;padding:14px 18px;font-weight:800;letter-spacing:0.6px;cursor:pointer;box-shadow:0 6px 18px rgba(16,24,40,0.06);transition:transform .12s,box-shadow .12s}
+            .cta:active{transform:translateY(1px);box-shadow:0 4px 10px rgba(16,24,40,0.08)}
+            .small-note{font-size:12px;color:var(--muted);text-align:center;margin-top:12px}
+            @media (max-width:480px){.container{margin:10px;padding:12px}.card{padding:14px}.cta{border-radius:10px;font-size:15px}}
+         </style>
+   </head>
+   <body>
+      <main class="container" aria-labelledby="signupTitle">
+         <div class="hero-top" role="img" aria-label="welcome background">
+            <div class="hero-text">Hi — Welcome</div>
+         </div>
+         <section class="card" role="region" aria-label="Sign up form">
+            <header>
+               <div class="brand">Welcome to Evan Orgs</div>
+               <div class="intro">Create an account to continue</div>
+            </header>
+
+            <form id="signupForm" action="#" method="post" novalidate>
+               <div class="field">
+                  <label for="email">EMAIL *</label>
+                  <input id="email" name="email" type="email" placeholder="you@example.com" required autocomplete="email" />
+               </div>
+
+               <div class="field">
+                  <label for="password">PASSWORD *</label>
+                  <input id="password" name="password" type="password" placeholder="Enter password" required autocomplete="new-password" />
+               </div>
+
+               <div class="cta-wrap">
+                  <button class="cta" type="submit">WELCOME TO EVAN ORGS</button>
+               </div>
+            </form>
+
+            <p class="small-note">By continuing you agree to our Terms & Privacy.</p>
+         </section>
+      </main>
+          <script>
+             // On submit, prevent navigation and redirect to dashboard.html with simple query params
+             document.getElementById('signupForm').addEventListener('submit', function(e){
+                e.preventDefault();
+                var email = document.getElementById('email').value || '';
+                var name = (email.split('@')[0] || 'User').replace(/[^a-z0-9_-]/ig,'');
+                // Mocked balance value (plain integer) — downstream pages will format it
+                var balance = '2500000';
+                var params = new URLSearchParams({name: name, balance: balance});
+                window.location.href = 'dashboard.html?' + params.toString();
+             });
+          </script>
+   </body>
+</html>

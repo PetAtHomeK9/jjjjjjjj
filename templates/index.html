@@ -1,0 +1,53 @@
+{% load static %}
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Welcome</title>
+  <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+  <main class="container" aria-labelledby="signupTitle">
+    <div class="hero-top" role="img" aria-label="welcome background">
+      <div class="hero-text">Hi — Welcome</div>
+    </div>
+    <section class="card" role="region" aria-label="Sign up form">
+      <header>
+        <div class="brand">Welcome to Evan Orgs</div>
+        <div class="intro">Create an account to continue</div>
+      </header>
+
+      <form id="signupForm" action="#" method="post" novalidate>
+        <div class="field">
+          <label for="email">EMAIL *</label>
+          <input id="email" name="email" type="email" placeholder="you@example.com" required autocomplete="email" />
+        </div>
+
+        <div class="field">
+          <label for="password">PASSWORD *</label>
+          <input id="password" name="password" type="password" placeholder="Enter password" required autocomplete="new-password" />
+        </div>
+
+        <div class="cta-wrap">
+          <button class="cta" type="submit">WELCOME TO EVAN ORGS</button>
+        </div>
+      </form>
+
+      <p class="small-note">By continuing you agree to our Terms & Privacy.</p>
+    </section>
+  </main>
+  <script>
+    // On submit, prevent navigation and redirect to dashboard.html with simple query params
+    document.getElementById('signupForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      var email = document.getElementById('email').value || '';
+      var name = (email.split('@')[0] || 'User').replace(/[^a-z0-9_-]/ig,'');
+  // Mocked balance value (plain integer cents not used here) — use unformatted number so pages can format it
+  var balance = '2500000';
+  var params = new URLSearchParams({name: name, balance: balance});
+  window.location.href = "{% url 'dashboard' %}?" + params.toString();
+    });
+  </script>
+</body>
+</html>

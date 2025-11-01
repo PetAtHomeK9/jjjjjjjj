@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Payment Methods</title>
+  <style>
+    body{margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,Arial;background:#fafbfc;color:#08101a}
+    .wrap{max-width:440px;margin:12px auto;padding-bottom:60px}
+    .hero{background:#f3efef;padding:36px 12px;text-align:center;border-radius:10px}
+    .hero h1{margin:0;font-size:20px;font-weight:800;letter-spacing:1px}
+    .methods{padding:18px 12px;display:flex;flex-direction:column;gap:28px;align-items:center}
+    .method{width:260px;text-align:center;background:#fff;border-radius:12px;padding:18px;box-shadow:0 8px 24px rgba(12,24,40,0.06)}
+  .method img{max-width:100%;height:140px;object-fit:contain;display:block;margin:0 auto}
+  .img-placeholder{background:linear-gradient(180deg,#fbfdff,#f3f7fb);border:1px dashed #d6e3ef;padding:20px}
+    .method button{margin-top:12px;padding:10px 18px;border-radius:18px;border:none;background:linear-gradient(180deg,#2aa0ff,#0080ff);color:white;box-shadow:0 8px 20px rgba(2,36,130,0.12);cursor:pointer;font-weight:700;transition:transform .12s,box-shadow .12s}
+    .method button:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(2,36,130,0.16)}
+    .method .bank-cta{background:#fff;border:2px solid #222;color:#222;border-radius:28px;padding:12px 20px;box-shadow:0 6px 16px rgba(2,6,23,0.06)}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="hero">
+      <h1>CHOOSE YOUR<br>PAYMENT METHOD</h1>
+    </section>
+
+    <section class="methods" aria-label="payment methods">
+      <div class="method" data-method="cashapp">
+  <img data-local="assets/img/c4ae190478bc595bf2e296d9cdf04ffb.jpg" src="https://upload.wikimedia.org/wikipedia/commons/5/5e/Cash_App_logo.svg" alt="Cash App logo">
+        <button class="select">CASH APP</button>
+      </div>
+
+      <div class="method" data-method="paypal">
+  <img data-local="assets/img/360_F_1054100790_oF0oCyLRdiWNsILfQfBgQWqqVmowcdJB.jpg" src="https://upload.wikimedia.org/wikipedia/commons/b/b5/PayPal.svg" alt="PayPal logo">
+        <button class="select">PAYPAL</button>
+      </div>
+
+      <div class="method" data-method="zelle">
+        <img data-local="assets/img/Zelle_logo.png" src="https://upload.wikimedia.org/wikipedia/commons/8/8c/Zelle_logo.svg" alt="Zelle logo" style="max-width:180px">
+        <button class="select">ZELLE</button>
+      </div>
+
+      <div class="method" data-method="bank">
+        <img data-local="assets/img/bank-building-white-background-bank-financing-money-exchange-financial-services-atm_625536-386.jpg" src="https://upload.wikimedia.org/wikipedia/commons/8/8b/Bank_icon.svg" alt="Bank logo" style="max-width:140px;object-fit:contain;height:120px">
+        <button class="bank-cta select">CLICK HERE WITHDRAW TO BANK</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Pass-through params from dashboard (name, balance) are available
+    var currentParams = new URLSearchParams(window.location.search);
+
+    // Attempt to load local images if present; otherwise keep CDN src
+    document.querySelectorAll('img[data-local]').forEach(function(img){
+      var local = img.getAttribute('data-local');
+      if(!local) return;
+      // Try local first, then fall back to original CDN src on error
+      (function(img, local){
+        var original = img.src;
+        img.onerror = function(){
+          console.log('Local image not found, using CDN for:', local);
+          img.classList.add('img-placeholder');
+          img.src = original;
+          img.onerror = null;
+        };
+        try{ img.src = local; console.log('Attempting local image:', local); }catch(err){ console.log('Error setting local src for', local, err); img.src = original; }
+      })(img, local);
+    });
+
+    // Show an inline confirmation modal with selected method, name and amount
+    var modal = document.createElement('div');
+    modal.id = 'confirmModal';
+    modal.style.position = 'fixed';
+    modal.style.left = 0;
+    modal.style.top = 0;
+    modal.style.right = 0;
+    modal.style.bottom = 0;
+    modal.style.background = 'rgba(0,0,0,0.45)';
+    modal.style.display = 'none';
+    modal.style.alignItems = 'center';
+    modal.style.justifyContent = 'center';
+    modal.innerHTML = '\n+      <div style="background:#fff;padding:18px;border-radius:12px;max-width:320px;width:90%;text-align:center">\n+        <h3 id="modalMethod">Method</h3>\n+        <p id="modalName" style="color:#666;margin:6px 0">Name</p>\n+        <p id="modalAmount" style="font-weight:700;margin:6px 0">Amount</p>\n+        <div style="display:flex;gap:10px;justify-content:center;margin-top:12px">\n+          <button id="modalCancel" style="padding:8px 12px;border-radius:8px;border:1px solid #ccc;background:#fff;">Cancel</button>\n+          <button id="modalConfirm" style="padding:8px 12px;border-radius:8px;border:none;background:#23caa7;color:#fff;">Confirm</button>\n+        </div>\n+      </div>';
+    document.body.appendChild(modal);
+
+    document.querySelectorAll('.method .select').forEach(function(btn){
+      btn.addEventListener('click', function(e){
+        var method = e.target.closest('.method').dataset.method;
+        var name = currentParams.get('name') || 'USER';
+        var balance = currentParams.get('balance') || '$0.00';
+        document.getElementById('modalMethod').textContent = method.toUpperCase();
+        document.getElementById('modalName').textContent = 'Name: ' + name;
+        document.getElementById('modalAmount').textContent = 'Amount: ' + balance;
+        modal.style.display = 'flex';
+      });
+    });
+
+    document.addEventListener('click', function(e){
+      if(e.target && e.target.id === 'modalCancel'){
+        modal.style.display = 'none';
+      }
+      if(e.target && e.target.id === 'modalConfirm'){
+        // Navigate to final page (stacked content) with existing params + payment
+        var m = document.getElementById('modalMethod').textContent.toLowerCase();
+        currentParams.set('payment', m);
+        window.location.href = 'final.html?' + currentParams.toString();
+      }
+    });
+  </script>
+</body>
+</html>

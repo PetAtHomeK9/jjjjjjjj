@@ -1,0 +1,104 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.env
+env/
+.venv/
+venv/
+.Python
+
+# Virtual envs
+.venv/
+venv/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Python packaging
+dist/
+build/
+*.egg-info/
+
+# Django
+db.sqlite3
+/static_root/
+/media/
+*.log
+
+# Local settings
+settings_local.py
+
+# pytest
+.pytest_cache/
+
+# Node
+node_modules/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.pyre/
+
+# Environments
+.venv/
+venv/
+ENV/
+env/
+.env
+
+# Django
+db.sqlite3
+/media
+/staticfiles
+/static_root
+
+# VSCode
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Byte-compiled / logs
+*.log
+*.pot
+*.pyc
+
+# IDE
+.idea/
+
+# Unit test / coverage
+.coverage
+htmlcov/
+
+# Node
+node_modules/
+
+# macOS
+.AppleDouble
+.LSOverride
+
+# Coverage
+coverage.xml
+
+# Build
+dist/
+build/
+
+# Secrets
+secrets.json
+
+# Ignore local runserver database if used
+local_db.sqlite3

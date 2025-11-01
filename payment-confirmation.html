@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Payment Confirmation</title>
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+  <main class="wrap">
+    <h1 class="title">Payment Method Selected</h1>
+    <div class="box">
+      <div id="method" style="font-size:20px;font-weight:700">-</div>
+      <div class="meta" id="name">Name: -</div>
+      <div class="meta" id="amount">Amount: -</div>
+    </div>
+      (function(){
+        var params = new URLSearchParams(window.location.search);
+        var method = (params.get('payment') || '-').toUpperCase();
+        var name = params.get('name') || 'USER';
+        var raw = params.get('balance') || '0';
+        // sanitize balance and format with thousands separators
+        var cleaned = String(raw).replace(/[^0-9\.]/g,'');
+        var num = Math.round(Number(cleaned) || 0);
+        var formatted = new Intl.NumberFormat('en-US').format(num);
+        document.getElementById('method').textContent = method;
+        document.getElementById('name').textContent = 'Name: ' + name;
+        document.getElementById('amount').textContent = 'Amount: $' + formatted;
+
+        document.getElementById('back').addEventListener('click', function(){
+          // go back to payment methods while preserving params
+          var qs = window.location.search;
+          window.location.href = 'payment.html' + qs;
+        });
+      })();
+      // go back to payment methods while preserving params
+      var qs = window.location.search;
+      window.location.href = 'payment.html' + qs.replace(/\?/, '?');
+    });
+  </script>
+</body>
+</html>

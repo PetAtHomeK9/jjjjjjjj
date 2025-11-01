@@ -1,0 +1,46 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Dashboard</title>
+  <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+  <main class="wrap">
+    <section class="hero" role="img" aria-label="header image">
+      <h1 id="bankTitle">CHASE BANK</h1>
+    </section>
+
+    <section class="balance-card" aria-labelledby="balanceLabel">
+      <h2 id="balanceLabel">BALANCE</h2>
+      <div class="amount" id="amount">$0.00</div>
+      <div class="btn-wrap">
+        <button class="withdraw" id="withdrawBtn">WITHDRAW</button>
+      </div>
+    </section>
+
+  <div class="powered">POWERED BY <img src="{% static 'img/2147959.webp' %}" alt="GetResponse logo"></div>
+  </main>
+
+  <script>
+    // Read query params
+    var params = new URLSearchParams(window.location.search);
+    var name = params.get('name') || '';
+  // Read and normalize balance param, then format with thousands separators
+  var balanceRaw = params.get('balance') || '0';
+  // Remove anything except digits and dot
+  var numeric = String(balanceRaw).replace(/[^0-9\.]/g, '');
+  var value = Number(numeric) || 0;
+  var display = '$' + new Intl.NumberFormat('en-US').format(value);
+  document.getElementById('amount').textContent = display;
+    if(name){ document.getElementById('bankTitle').textContent = name.toUpperCase(); }
+
+    document.getElementById('withdrawBtn').addEventListener('click', function(){
+      var qs = window.location.search;
+      window.location.href = "{% url 'payment' %}" + qs;
+    });
+  </script>
+</body>
+</html>

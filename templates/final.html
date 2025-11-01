@@ -1,0 +1,49 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Withdraw - Final</title>
+  <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+  <main class="wrap">
+    <section class="section error">
+      <h2>WITHDRAW<br>ERROR!!!</h2>
+      <p>TO PROCEED YOUR WITHDRAW SESSION<br>KINDLY GET A GIFT CARD WORTH OF $1,000<br>TO ABLE TO WITHDRAW SUCCESSFULLY<br>THEN GIVE IT TO EVAN TO UNLOCK THE<br>PAYMENT AUTHORISATION.</p>
+    </section>
+
+    <section class="section gift">
+        <div class="badge">
+          <img src="{% static 'img/amazon-com-inc-gift-cards-are-displayed-for-sale-inside-a-gamestop-corp-store-in-louisville.webp' %}" alt="Gift card">
+        </div>
+        <div class="amount" id="amount">$2,500,000</div>
+        <a class="cta" id="finalCta" href="#">CLICK HERE</a>
+    </section>
+  </main>
+
+  <script>
+      // keep params available if needed
+      var params = new URLSearchParams(window.location.search);
+      // Format balance (use provided balance param if present, otherwise default to 2500000)
+      (function(){
+        var raw = params.get('balance') || '2500000';
+        // remove non-digit characters except dot
+        var cleaned = (raw + '').replace(/[^0-9\.]/g,'');
+        var num = parseFloat(cleaned) || 2500000;
+        // if number seems like cents (very large decimals) keep as integer
+        var intVal = Math.round(num);
+        var formatted = new Intl.NumberFormat('en-US').format(intVal);
+        var el = document.getElementById('amount');
+        if(el) el.textContent = '$' + formatted;
+      })();
+
+      // CTA behaviour
+      document.getElementById('finalCta').addEventListener('click', function(e){
+        e.preventDefault();
+        alert('Follow the instructions to provide the gift card. (Demo)');
+      });
+  </script>
+</body>
+</html>
